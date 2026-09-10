@@ -1,3 +1,13 @@
+@extends('admin.template.app')
+
+@section('title', 'Masa Ekonomis')
+
+@section('page-title', 'Masa Ekonomis')
+
+@section('content')
+
+
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -121,3 +131,5 @@
 </body>
 
 </html>
+
+@endsection

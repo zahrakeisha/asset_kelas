@@ -1,3 +1,11 @@
+@extends('admin.template.app')
+
+@section('title', 'Kategori')
+
+@section('page-title', 'Kategori')
+
+@section('content')
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -95,3 +103,5 @@
 
 </body>
 </html>
+
+@endsection 
