@@ -116,12 +116,6 @@
                         <button type="submit" class="btn btn-primary">
                             Update
                         </button>
-
-                        <a href="{{ route('admin.masa_ekonomis.index') }}"
-                            class="btn btn-secondary">
-                            Kembali
-                        </a>
-
                     </div>
 
                 </form>
