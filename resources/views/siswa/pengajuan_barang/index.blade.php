@@ -1,163 +1,181 @@
-<!DOCTYPE html>
+```blade
+@extends('siswa.template.app')
 
-<html>
-<head>
-    <title>Data Pengajuan Barang</title>
+@section('title', 'Pengajuan Barang')
 
-<!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('page-title', 'Pengajuan Barang')
 
-</head>
+@section('content')
 
-<body>
+<div class="container-fluid">
 
-<div class="container mt-5">
+    {{-- Pesan sukses --}}
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
 
-<div class="card shadow">
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    @endif
 
-    <div class="card-header bg-primary text-white">
-        <h4 class="mb-0">Data Pengajuan Barang</h4>
-    </div>
+    {{-- Pesan error --}}
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    <div class="card-body">
+    {{-- Card --}}
+    <div class="card shadow-sm">
 
-        {{-- Pesan sukses --}}
-        @if(session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
+        {{-- Header --}}
+        <div class="card-header d-flex justify-content-between align-items-center">
 
-        {{-- Tombol Tambah Pengajuan untuk Siswa --}}
-        @if(Auth::user()->role == 'siswa')
+            <h5 class="mb-0">
+                Data Pengajuan Barang
+            </h5>
+
             <a href="{{ route('siswa.pengajuan_barang.create') }}"
-               class="btn btn-primary mb-3">
-                + Tambah Pengajuan
+               class="btn btn-primary">
+
+                <i class="fas fa-plus"></i>
+                Ajukan Barang
+
             </a>
-        @endif
 
-        <div class="table-responsive">
+        </div>
 
-            <table class="table table-bordered table-striped table-hover align-middle">
+        {{-- Body --}}
+        <div class="card-body">
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Barang</th>
-                        <th>Tanggal Pengajuan</th>
-                        <th>Jenis Pengajuan</th>
-                        <th>Alasan</th>
-                        <th>Status</th>
-                        <th>Catatan Admin</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+            <div class="table-responsive">
 
-                <tbody>
+                <table class="table table-bordered table-striped align-middle">
 
-                    @foreach($pengajuan as $item)
+                    <thead class="table-primary">
 
-                    <tr>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th>Nama Barang</th>
+                            <th>Tanggal Pengajuan</th>
+                            <th>Jenis Pengajuan</th>
+                            <th>Alasan</th>
+                            <th>Status</th>
+                            <th width="10%">Aksi</th>
+                        </tr>
 
-                        <td>{{ $loop->iteration }}</td>
+                    </thead>
 
-                        <td>
-                            {{ $item->barang->nama_barang ?? '-' }}
-                        </td>
+                    <tbody>
 
-                        <td>
-                            {{ $item->tanggal_pengajuan }}
-                        </td>
+                        @forelse($pengajuan as $item)
 
-                        <td>
-                            {{ $item->jenis_pengajuan }}
-                        </td>
+                            <tr>
 
-                        <td>
-                            {{ $item->alasan }}
-                        </td>
+                                {{-- No --}}
+                                <td>
+                                    {{ $loop->iteration }}
+                                </td>
 
-                        <td>
-                            @if($item->status == 'Menunggu')
-                                <span class="badge bg-warning text-dark">
-                                    Menunggu
-                                </span>
-                            @elseif($item->status == 'Disetujui')
-                                <span class="badge bg-success">
-                                    Disetujui
-                                </span>
-                            @elseif($item->status == 'Ditolak')
-                                <span class="badge bg-danger">
-                                    Ditolak
-                                </span>
-                            @else
-                                <span class="badge bg-secondary">
-                                    {{ $item->status }}
-                                </span>
-                            @endif
-                        </td>
+                                {{-- Nama Barang --}}
+                                <td>
+                                    {{ $item->barang->nama_barang ?? '-' }}
+                                </td>
 
-                        <td>
-                            {{ $item->catatan ?? '-' }}
-                        </td>
+                                {{-- Tanggal --}}
+                                <td>
+                                    {{ \Carbon\Carbon::parse($item->tanggal_pengajuan)->format('d-m-Y') }}
+                                </td>
 
-                        <td>
+                                {{-- Jenis Pengajuan --}}
+                                <td>
+                                    {{ $item->jenis_pengajuan }}
+                                </td>
 
-                            {{-- Aksi untuk Admin --}}
-                            @if(Auth::user()->role == 'admin')
+                                {{-- Alasan --}}
+                                <td>
+                                    {{ $item->alasan }}
+                                </td>
 
-                                <a href="{{ route('admin.pengajuan_barang.edit', $item->pengajuan_id) }}"
-                                   class="btn btn-warning btn-sm">
-                                    Edit
-                                </a>
+                                {{-- Status --}}
+                                <td>
 
-                                <form
-                                    action="{{ route('admin.pengajuan_barang.destroy', $item->pengajuan_id) }}"
-                                    method="POST"
-                                    class="d-inline"
-                                >
-                                    @csrf
-                                    @method('DELETE')
+                                    @if($item->status == 'Menunggu')
 
-                                    <button
-                                        type="submit"
-                                        class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')"
-                                    >
-                                        Hapus
-                                    </button>
-                                </form>
+                                        <span class="badge bg-warning text-dark">
+                                            Menunggu
+                                        </span>
 
-                            @else
+                                    @elseif($item->status == 'Disetujui')
 
-                                {{-- Detail untuk Siswa/Petugas --}}
-                                <a href="{{ route(Auth::user()->role . '.pengajuan_barang.show', $item->pengajuan_id) }}"
-                                   class="btn btn-info btn-sm text-white">
-                                    Detail
-                                </a>
+                                        <span class="badge bg-success">
+                                            Disetujui
+                                        </span>
 
-                            @endif
+                                    @elseif($item->status == 'Ditolak')
 
-                        </td>
+                                        <span class="badge bg-danger">
+                                            Ditolak
+                                        </span>
 
-                    </tr>
+                                    @else
 
-                    @endforeach
+                                        <span class="badge bg-secondary">
+                                            {{ $item->status }}
+                                        </span>
 
-                </tbody>
+                                    @endif
 
-            </table>
+                                </td>
+
+                                {{-- Aksi --}}
+                                <td>
+
+                                    <a href="{{ route('siswa.pengajuan_barang.show', $item->pengajuan_id) }}"
+                                       class="btn btn-info btn-sm">
+
+                                        <i class="fas fa-eye"></i>
+                                        Detail
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        @empty
+
+                            <tr>
+
+                                <td colspan="7"
+                                    class="text-center text-muted">
+
+                                    Belum ada pengajuan barang.
+
+                                </td>
+
+                            </tr>
+
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
     </div>
-</div>
 
 </div>
 
-<!-- Bootstrap JS -->
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+@endsection
+```

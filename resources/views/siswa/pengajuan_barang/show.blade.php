@@ -1,85 +1,90 @@
-<!DOCTYPE html>
+@extends('siswa.template.app')
 
-<html>
-<head>
-    <title>Detail Pengajuan Barang</title>
+@section('title', 'Detail Pengajuan Barang')
 
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('page-title', 'Detail Pengajuan Barang')
 
-</head>
+@section('content')
 
-<body>
+<div class="container-fluid">
 
-<div class="container mt-5">
+<div class="row justify-content-center">
 
-    <div class="row justify-content-center">
+    <div class="col-md-8">
 
-        <div class="col-md-8">
+        <div class="card shadow-sm">
 
-            <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    Detail Pengajuan Barang
+                </h5>
+            </div>
 
-                <div class="card-header bg-info text-white">
-                    <h4 class="mb-0">Detail Pengajuan Barang</h4>
+            <div class="card-body">
+
+                {{-- Nama Barang --}}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Nama Barang
+                    </label>
+
+                    <div class="form-control bg-light">
+                        {{ $pengajuan->barang->nama_barang ?? '-' }}
+                    </div>
                 </div>
 
-                <div class="card-body">
 
-                    {{-- Nama Barang --}}
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">
-                            Nama Barang
-                        </label>
+                {{-- Tanggal Pengajuan --}}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Tanggal Pengajuan
+                    </label>
 
-                        <p class="form-control-plaintext border rounded px-3">
-                            {{ $pengajuan->barang->nama_barang ?? '-' }}
-                        </p>
+                    <div class="form-control bg-light">
+                        {{ \Carbon\Carbon::parse($pengajuan->tanggal_pengajuan)->format('d-m-Y') }}
                     </div>
+                </div>
 
 
-                    {{-- Tanggal Pengajuan --}}
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">
-                            Tanggal Pengajuan
-                        </label>
+                {{-- Jenis Pengajuan --}}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Jenis Pengajuan
+                    </label>
 
-                        <p class="form-control-plaintext border rounded px-3">
-                            {{ $pengajuan->tanggal_pengajuan ?? '-' }}
-                        </p>
+                    <div class="form-control bg-light">
+                        {{ $pengajuan->jenis_pengajuan }}
                     </div>
+                </div>
 
 
-                    {{-- Jenis Pengajuan --}}
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">
-                            Jenis Pengajuan
-                        </label>
+                {{-- Alasan --}}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Alasan Pengajuan
+                    </label>
 
-                        <p class="form-control-plaintext border rounded px-3">
-                            {{ $pengajuan->jenis_pengajuan ?? '-' }}
-                        </p>
-                    </div>
-
-
-                    {{-- Alasan Pengajuan --}}
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">
-                            Alasan Pengajuan
-                        </label>
-
-                        <div class="border rounded p-3 bg-light">
-                            {{ $pengajuan->alasan ?? '-' }}
-                        </div>
-                    </div>
+                    <textarea class="form-control bg-light"
+                              rows="4"
+                              readonly>{{ $pengajuan->alasan }}</textarea>
+                </div>
 
 
-                    {{-- Status --}}
-                    <div class="mb-3">
-                        <label class="form-label fw-bold d-block">
-                            Status
-                        </label>
+                {{-- Status --}}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Status Pengajuan
+                    </label>
 
-                        @if($pengajuan->status == 'Disetujui')
+                    <div>
+
+                        @if($pengajuan->status == 'Menunggu')
+
+                            <span class="badge bg-warning text-dark fs-6">
+                                Menunggu
+                            </span>
+
+                        @elseif($pengajuan->status == 'Disetujui')
 
                             <span class="badge bg-success fs-6">
                                 Disetujui
@@ -93,37 +98,36 @@
 
                         @else
 
-                            <span class="badge bg-warning text-dark fs-6">
-                                Menunggu
+                            <span class="badge bg-secondary fs-6">
+                                {{ $pengajuan->status }}
                             </span>
 
                         @endif
+
                     </div>
-
-
-                    {{-- Catatan Admin --}}
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">
-                            Catatan Admin
-                        </label>
-
-                        <div class="border rounded p-3 bg-light">
-                            {{ $pengajuan->catatan ?? '-' }}
-                        </div>
-                    </div>
-
                 </div>
 
 
-                {{-- Tombol Kembali --}}
-                <div class="card-footer">
+                {{-- Catatan Admin --}}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Catatan Admin
+                    </label>
 
-                    <a href="{{ route(Auth::user()->role . '.pengajuan_barang.index') }}"
-                       class="btn btn-secondary">
-                        Kembali
-                    </a>
-
+                    <textarea class="form-control bg-light"
+                              rows="4"
+                              readonly>{{ $pengajuan->catatan ?? 'Belum ada catatan dari admin.' }}</textarea>
                 </div>
+
+            </div>
+
+
+            <div class="card-footer">
+
+                <a href="{{ route('siswa.pengajuan_barang.index') }}"
+                   class="btn btn-secondary">
+                    Kembali
+                </a>
 
             </div>
 
@@ -133,5 +137,6 @@
 
 </div>
 
-</body>
-</html>
+</div>
+
+@endsection

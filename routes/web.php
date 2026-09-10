@@ -163,20 +163,33 @@ Route::middleware(['auth', 'role:petugas'])
 // ==================== SISWA ====================
 
 Route::middleware(['auth', 'role:siswa'])
-        ->prefix('siswa')
-        ->name('siswa.')
-        ->group(function () {
+    ->prefix('siswa')
+    ->name('siswa.')
+    ->group(function () {
 
-                // Pengajuan Barang - Siswa
-                Route::get('/pengajuan_barang', [SiswaPengajuanController::class, 'index'])
-                        ->name('pengajuan_barang.index');
+        // Dashboard
+        Route::get('/dashboard', function () {
 
-                Route::get('/pengajuan_barang/create', [SiswaPengajuanController::class, 'create'])
-                        ->name('pengajuan_barang.create');
+            $pengajuan = \App\Pengajuan_barang::with('barang')
+                ->latest('tanggal_pengajuan')
+                ->get();
 
-                Route::post('/pengajuan_barang', [SiswaPengajuanController::class, 'store'])
-                        ->name('pengajuan_barang.store');
+            return view('siswa.dashboard', compact('pengajuan'));
 
-                Route::get('/pengajuan_barang/{id}', [SiswaPengajuanController::class, 'show'])
-                        ->name('pengajuan_barang.show');
-        });
+        })->name('dashboard');
+
+
+        // Pengajuan Barang
+        Route::get('/pengajuan_barang', [SiswaPengajuanController::class, 'index'])
+            ->name('pengajuan_barang.index');
+
+        Route::get('/pengajuan_barang/create', [SiswaPengajuanController::class, 'create'])
+            ->name('pengajuan_barang.create');
+
+        Route::post('/pengajuan_barang', [SiswaPengajuanController::class, 'store'])
+            ->name('pengajuan_barang.store');
+
+        Route::get('/pengajuan_barang/{id}', [SiswaPengajuanController::class, 'show'])
+            ->name('pengajuan_barang.show');
+
+    });
