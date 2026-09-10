@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\auth;
+namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -29,16 +29,19 @@ class LoginController extends Controller
 
             $request->session()->regenerate();
 
+            // Redirect berdasarkan role user
             if (Auth::user()->role == 'admin') {
                 return redirect()->route('admin.users.index');
             }
 
             if (Auth::user()->role == 'petugas') {
-                return redirect('/');
+                return redirect()->route('petugas.dashboard'); 
+                // Catatan: Jika belum ada route petugas.dashboard, ubah jadi:
+                // return redirect()->route('petugas.pengajuan_barang.index');
             }
 
             if (Auth::user()->role == 'siswa') {
-    return redirect()->route('siswa.pengajuan_barang.index');
+                return redirect()->route('siswa.pengajuan_barang.index');
             }
 
             return redirect('/');
