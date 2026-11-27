@@ -1,6 +1,7 @@
-<footer class="bg-white border-t border-gray-200 px-6 py-4">
+<footer class="bg-white border-t border-gray-200 px-4 md:px-6 py-4">
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row
+                items-center justify-between gap-2">
 
         <p class="text-xs text-gray-400">
             © {{ date('Y') }} Asset Kelas

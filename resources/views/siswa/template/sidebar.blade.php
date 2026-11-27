@@ -1,51 +1,44 @@
-<aside class="fixed top-0 left-0 z-40 w-64 h-screen bg-white border-r border-gray-200">
+<aside id="mobileSidebar">
 
-{{-- Logo --}}
-<div class="h-20 px-6 flex items-center border-b border-gray-200">
+    {{-- Logo --}}
+    <div class="h-20 px-6 flex items-center border-b border-gray-200">
 
-    <div class="flex items-center gap-3">
+        <div class="flex items-center gap-3">
 
-        <div class="w-10 h-10 rounded-xl bg-indigo-600
-                    flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600
+                        flex items-center justify-center">
 
-            <i class="ph ph-package text-2xl text-white"></i>
+                <i class="ph ph-package text-2xl text-white"></i>
 
-        </div>
+            </div>
 
-        <div>
+            <div>
+                <h1 class="text-lg font-bold text-gray-800">
+                    Asset Kelas
+                </h1>
 
-            <h1 class="text-lg font-bold text-gray-800">
-                Asset Kelas
-            </h1>
-
-            <p class="text-xs text-gray-400">
-                Siswa
-            </p>
+                <p class="text-xs text-gray-400">
+                    Siswa
+                </p>
+            </div>
 
         </div>
 
     </div>
 
-</div>
+    {{-- Navigation --}}
+    <nav class="p-4">
 
+        <p class="px-3 mb-3 text-xs font-semibold
+                  text-gray-400 uppercase tracking-wider">
+            Menu
+        </p>
 
-{{-- Navigation --}}
-<nav class="p-4">
-
-    {{-- Menu --}}
-    <p class="px-3 mb-3 text-xs font-semibold
-              text-gray-400 uppercase tracking-wider">
-
-        Menu
-
-    </p>
-
-    {{-- Dashboard --}}
+        {{-- Dashboard --}}
         <a href="{{ route('siswa.dashboard') }}"
            class="flex items-center gap-3 px-3 py-3 mb-1
                   rounded-xl text-gray-600
-                  hover:bg-indigo-50 hover:text-indigo-600
-                  transition duration-200">
+                  hover:bg-indigo-50 hover:text-indigo-600">
 
             <i class="ph ph-squares-four text-xl"></i>
 
@@ -55,47 +48,40 @@
 
         </a>
 
+        {{-- Pengajuan Barang --}}
+        <a href="{{ route('siswa.pengajuan_barang.index') }}"
+           class="flex items-center gap-3 px-3 py-3 mb-1
+                  rounded-xl text-gray-600
+                  hover:bg-indigo-50 hover:text-indigo-600">
 
-    {{-- Pengajuan Barang --}}
-    <a href="{{ route('siswa.pengajuan_barang.index') }}"
-       class="flex items-center gap-3 px-3 py-3 mb-1
-              rounded-xl text-gray-600
-              hover:bg-indigo-50 hover:text-indigo-600
-              transition duration-200">
-
-        <i class="ph ph-clipboard-text text-xl"></i>
-
-        <span class="text-sm font-medium">
-            Pengajuan Barang
-        </span>
-
-    </a>
-
-
-    {{-- Logout --}}
-    <div class="border-t border-gray-100 my-5"></div>
-
-    <form action="{{ route('logout') }}" method="POST">
-
-        @csrf
-
-        <button type="submit"
-                class="w-full flex items-center gap-3
-                       px-3 py-3 rounded-xl
-                       text-gray-600
-                       hover:bg-red-50 hover:text-red-600
-                       transition duration-200">
-
-            <i class="ph ph-sign-out text-xl"></i>
+            <i class="ph ph-clipboard-text text-xl"></i>
 
             <span class="text-sm font-medium">
-                Logout
+                Pengajuan Barang
             </span>
 
-        </button>
+        </a>
 
-    </form>
+        {{-- Logout --}}
+        <div class="border-t border-gray-100 my-5"></div>
 
-</nav>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+
+            <button type="submit"
+                    class="w-full flex items-center gap-3
+                           px-3 py-3 rounded-xl text-gray-600
+                           hover:bg-red-50 hover:text-red-600">
+
+                <i class="ph ph-sign-out text-xl"></i>
+
+                <span class="text-sm font-medium">
+                    Logout
+                </span>
+
+            </button>
+        </form>
+
+    </nav>
 
 </aside>
